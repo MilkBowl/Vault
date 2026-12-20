@@ -1,12 +1,12 @@
-name: ${project.name}
-version: ${project.version}-b${env.TRAVIS_BUILD_NUMBER}
-description: ${project.description}
+name: Vault
+version: ${version}
+description: Shared economy, permissions, and chat API for Paper 26.3
 authors: [cereal, Sleaker, mung3r]
-website: ${project.url}
-api-version: 1.13
+website: https://github.com/secretwise/Vault
+api-version: '26.3'
 
-main: ${mainClass}
-load: startup
+main: net.milkbowl.vault.Vault
+load: STARTUP
 
 commands:
   vault-info:
@@ -21,5 +21,5 @@ commands:
     permission: vault.admin
 permissions:
   vault.admin:
-    description: Notifies the player when vault is in need of an update.
+    description: Allows use of Vault administration commands.
     default: op

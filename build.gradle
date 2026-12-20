@@ -1,0 +1,59 @@
+plugins {
+    id 'java'
+}
+
+group = 'net.milkbowl.vault'
+version = '1.7.3-paper26.3.1'
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(25)
+}
+
+repositories {
+    mavenCentral()
+    maven {
+        url = 'https://repo.papermc.io/repository/maven-public/'
+    }
+}
+
+sourceSets.main.java.setSrcDirs(['src', 'api/src/main/java'])
+sourceSets.test.java.setSrcDirs(['tests'])
+
+dependencies {
+    compileOnly 'io.papermc.paper:paper-api:26.3.build.277-stable'
+    // Historical optional hooks compile against the same APIs as upstream.
+    compileOnly fileTree('lib') { include '*.jar' }
+    compileOnly('com.greatmancode:craftconomy3:3.3.1') { transitive = false }
+    testImplementation 'io.papermc.paper:paper-api:26.3.build.277-stable'
+    testImplementation 'org.mockbukkit.mockbukkit:mockbukkit-v26.3:4.134.1'
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.13.4'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+tasks.named('processResources') {
+    from('plugin.yml') {
+        expand(version: project.version)
+    }
+    from('license.txt') {
+        into 'META-INF'
+        rename { 'LICENSE-Vault.txt' }
+    }
+    from('api/license.txt') {
+        into 'META-INF'
+        rename { 'LICENSE-VaultAPI.txt' }
+    }
+}
+
+tasks.named('jar') {
+    manifest.attributes('paperweight-mappings-namespace': 'mojang')
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}

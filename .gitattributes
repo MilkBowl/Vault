@@ -1,0 +1,4 @@
+gradlew text eol=lf
+gradlew.bat text eol=crlf
+# Keep the vendored VaultAPI sources byte-for-byte identical to their upstream tag.
+api/** -text -whitespace
